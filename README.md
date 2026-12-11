@@ -50,13 +50,14 @@ src/
 
 - Filters combine with **AND across types** and **OR within a multi-select** (Smartphones + Laptops = either; adding a brand narrows further).
 - When categories are selected, the brand list shows only brands in those categories, and selected brands that no longer apply are dropped. Products without a brand (e.g. groceries) are excluded from the brand list and only match when no brand is selected.
-- Price bounds are inclusive; either may be left empty. Min greater than max is blocked.
+- Price bounds are inclusive, may be left empty. Min greater than max is blocked.
 - The header search matches title, brand and category, and combines with the other filters.
 - Page size is 12 (`PAGE_SIZE` in `utils/filters.js`).
+- All CSS Features and colors are taken from screenshots from task pdf file.
 
 ## Improvements with more time
 
-- Server-driven pagination (`limit`/`skip`) with TanStack Query for caching, prefetching and background refresh, if the catalogue were large.
+- Server-driven pagination with TanStack Query for caching, prefetching and background refresh, if the catalogue were large.
 - Sort options (price, rating) and a rating filter.
 - Price-range slider with histogram; debounce on price inputs.
 - Component and integration tests (React Testing Library) plus Playwright smoke tests in CI.
