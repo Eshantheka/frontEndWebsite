@@ -5,9 +5,7 @@ An Amazon style product listing and detail app built with React 18, React Router
 
 **Demo link:** https://front-end-website-five.vercel.app
 
-# ShopFront
-
-A small product listing app for the Leegality frontend assessment. It has a listing page with filters and pagination, and a detail page for each product. Data comes from the DummyJSON API.
+A  product listing app. It has a listing page with filters and pagination, and a detail page for each product. Data comes from the DummyJSON API.
 
 Node 18 or newer.
 
