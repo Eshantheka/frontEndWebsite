@@ -16,7 +16,7 @@ Node 18 or newer.
 
 Then open http://localhost:5173. `npm run build` makes a production build and `npm test` runs the filter tests.
 
-## Features
+## Features:
 
 - **Listing page**: filter sidebar on the left, product grid on the right, pagination at the bottom, global search in the header.
 - **Filters**: Category (fetched from `/products/categories`), Price range (min/max with Apply), Brand (multi-select, extracted from the products). All work together, update the list immediately, and reset pagination to page 1 when changed.
@@ -26,7 +26,7 @@ Then open http://localhost:5173. `npm run build` makes a production build and `n
 - **Loading** and **error handling** (message and Retry for network/HTTP failures, empty state, invalid price range, unknown product).
 - Responsive: the sidebar becomes a slide-in drawer under 860px.
 
-## What it does
+## What it does:
 
 - Filters for category, price range and brand. They can be used together.
 - Changing a filter updates the list and goes back to page 1.
@@ -36,7 +36,7 @@ Then open http://localhost:5173. `npm run build` makes a production build and `n
 - Loading placeholders, an error message with a retry button, and an empty state.
 - Works on phones. The filters open as a side drawer.
 
-## How I built it
+## How I built it:
 
 I kept the filters in the URL (like `?category=laptops&min=100`) instead of in component state. That way the Back button keeps them without extra code, and a filtered page can be shared or refreshed.
 
@@ -44,7 +44,7 @@ I fetch all products once with `limit=0` and filter in the browser. The API can'
 
 The filtering and pagination logic is in `src/utils/filters.js`, separate from React, so it is easy to test.
 
-## Assumptions
+## Assumptions made:
 
 - Different filters are combined with AND. Several choices inside one filter (like two brands) are combined with OR.
 - When categories are selected, the brand list only shows brands from those categories.
@@ -52,7 +52,7 @@ The filtering and pagination logic is in `src/utils/filters.js`, separate from R
 - Page size is 12.
 - Price min and max are both inclusive, and either can be empty.
 
-## What I'd do with more time
+## Improvisations with more time:
 
 - Server-driven pagination with TanStack Query for caching, prefetching and background refresh
 - Price-range slider with histogram and debounce on price inputs.
