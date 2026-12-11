@@ -1,8 +1,8 @@
 # ShopFront: Product Listing & Detail (Leegality Frontend Assessment)
 
-An Amazon-style product listing and detail app built with **React 18, React Router 6 and Vite**, using the public [DummyJSON](https://dummyjson.com/docs/products) API. No UI library; plain CSS.
+An Amazon-style product listing and detail app built with React 18, React Router 6 and Vite, using the public [DummyJSON](https://dummyjson.com/docs/products) API. No UI library; plain CSS.
 
-**Demo link:** _add your deployed URL here (see "Deploying" below)_
+**Demo link:** https://front-end-website-five.vercel.app
 
 ## Setup
 
