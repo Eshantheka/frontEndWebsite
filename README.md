@@ -1,70 +1,61 @@
-# ShopFront: Product Listing & Detail (Leegality Frontend Assessment)
+# Leegality - Frontend Engineer Assessment 
+Product Listing & Detail Page (Amazon-style) 
 
-An Amazon-style product listing and detail app built with React 18, React Router 6 and Vite, using the public [DummyJSON](https://dummyjson.com/docs/products) API. No UI library; plain CSS.
+An Amazon style product listing and detail app built with React 18, React Router 6 and Vite, using the public [DummyJSON](https://dummyjson.com/docs/products) API. 
 
 **Demo link:** https://front-end-website-five.vercel.app
 
-## Setup
+# ShopFront
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm test           # unit tests for the filter logic (Node's built-in runner)
-npm run build      # production build in dist/
-npm run preview    # serve the production build
-```
+A small product listing app for the Leegality frontend assessment. It has a listing page with filters and pagination, and a detail page for each product. Data comes from the DummyJSON API.
 
-Requires Node 18+.
+Node 18 or newer.
+
+    npm install
+    npm run dev
+
+Then open http://localhost:5173. `npm run build` makes a production build and `npm test` runs the filter tests.
 
 ## Features
 
 - **Listing page**: filter sidebar on the left, product grid on the right, pagination at the bottom, global search in the header.
-- **Filters**: Category (fetched from `/products/categories`), Price range (min/max with Apply), Brand (multi-select, extracted from the products). All work **together**, update the list immediately, and **reset pagination to page 1** when changed.
-- **Product card**: image, title, price, star rating. Clicking navigates to `/product/:id`.
+- **Filters**: Category (fetched from `/products/categories`), Price range (min/max with Apply), Brand (multi-select, extracted from the products). All work together, update the list immediately, and reset pagination to page 1 when changed.
+- **Product card**: image, title, price, star rating.
 - **Detail page**: image gallery, name, price, rating, brand, category, description and reviews. Direct links work and 404s are handled.
 - **Back button** returns to the listing with the previous filters and page intact.
-- **Loading** (skeleton grid / spinner) and **error handling** (message and Retry for network/HTTP failures, empty state, invalid price range, unknown product).
+- **Loading** and **error handling** (message and Retry for network/HTTP failures, empty state, invalid price range, unknown product).
 - Responsive: the sidebar becomes a slide-in drawer under 860px.
 
-## Architecture decisions
+## What it does
 
-| Decision | Why |
-|---|---|
-| **Filter state lives in the URL** (`?category=…&brand=…&min=…&max=…&q=…&page=…`) | Gives "Back keeps my filters" for free via browser history, makes filtered views shareable and refresh-safe, and avoids duplicating state in React. `ListingPage` derives everything from `useSearchParams`. |
-| **Fetch the full catalogue once** (`/products?limit=0`, ~194 items) and filter/paginate client-side | The API cannot combine category + price + brand + search server-side. One request keeps filtering instant and lets brands be extracted from real data. The assessment explicitly allows client-side filtering. |
-| **In-memory request cache** (`api/client.js`) | Returning from a detail page doesn't refetch or flash a spinner. Failed requests are never cached, so Retry really retries. |
-| **Pure filter utilities** (`utils/filters.js`) | Filtering, brand extraction, pagination and URL (de)serialization are framework-free and unit-tested (10 tests). |
-| **Small custom hooks** (`useAsync`, `useProducts`, …) | Components stay declarative; loading/error/retry handling is in one place and ignores stale responses. |
-| **Back via `location.state.from`** | Cards pass the exact listing URL (filters + page) to the detail route. Back navigates there, or falls back to `/` when the page was opened directly. |
+- Filters for category, price range and brand. They can be used together.
+- Changing a filter updates the list and goes back to page 1.
+- Search box in the header.
+- Product detail page with image, price, rating, brand, category, description and reviews.
+- The Back button on the detail page returns to the listing with the same filters and page.
+- Loading placeholders, an error message with a retry button, and an empty state.
+- Works on phones. The filters open as a side drawer.
 
-```
-src/
-  api/         fetch client + cache
-  hooks/       useAsync, useProducts / useCategories / useProduct
-  utils/       filter, pagination and URL logic (+ tests)
-  components/  Header, FilterSidebar, ProductCard/Grid, Pagination, Rating, Status
-  pages/       ListingPage, ProductDetailPage
-```
+## How I built it
+
+I kept the filters in the URL (like `?category=laptops&min=100`) instead of in component state. That way the Back button keeps them without extra code, and a filtered page can be shared or refreshed.
+
+I fetch all products once with `limit=0` and filter in the browser. The API can't combine category, price and brand in one request, and there are only about 190 products, so this is simple and fast. Responses are cached in memory, so coming back from a product page doesn't reload anything.
+
+The filtering and pagination logic is in `src/utils/filters.js`, separate from React, so it is easy to test.
 
 ## Assumptions
 
-- Filters combine with **AND across types** and **OR within a multi-select** (Smartphones + Laptops = either; adding a brand narrows further).
-- When categories are selected, the brand list shows only brands in those categories, and selected brands that no longer apply are dropped. Products without a brand (e.g. groceries) are excluded from the brand list and only match when no brand is selected.
-- Price bounds are inclusive, may be left empty. Min greater than max is blocked.
-- The header search matches title, brand and category, and combines with the other filters.
-- Page size is 12 (`PAGE_SIZE` in `utils/filters.js`).
-- All CSS Features and colors are taken from screenshots from task pdf file.
+- Different filters are combined with AND. Several choices inside one filter (like two brands) are combined with OR.
+- When categories are selected, the brand list only shows brands from those categories.
+- Some products have no brand, so they are left out of the brand list.
+- Page size is 12.
+- Price min and max are both inclusive, and either can be empty.
 
-## Improvements with more time
+## What I'd do with more time
 
-- Server-driven pagination with TanStack Query for caching, prefetching and background refresh, if the catalogue were large.
-- Sort options (price, rating) and a rating filter.
-- Price-range slider with histogram; debounce on price inputs.
-- Component and integration tests (React Testing Library) plus Playwright smoke tests in CI.
-- TypeScript types for API responses; ESLint/Prettier setup.
+- Server-driven pagination with TanStack Query for caching, prefetching and background refresh
+- Price-range slider with histogram and debounce on price inputs.
+- Component and integration tests (React Testing Library) with Playwright smoke tests in CI
+- TypeScript types for API responses, ESLint/Prettier setup.
 - Image blur-up placeholders, a retry on failed images, and scroll restoration on Back.
-- Cart, wishlist and accessibility audit (focus trap in the mobile drawer).
-
-## Deploying
-
-The app is a static SPA. `vercel.json` and `public/_redirects` are included for Vercel and Netlify (client-side routing fallback). For example: push to GitHub, import the repo in Vercel or Netlify, build command `npm run build`, output `dist`.
