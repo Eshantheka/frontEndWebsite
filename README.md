@@ -14,6 +14,14 @@ Node 18 or newer.
 
 Then open http://localhost:5173. `npm run build` makes a production build and `npm test` runs the filter tests.
 
+## Architecture
+
+- Filters are stored in the URL (for example `?category=laptops&min=100`) rather than in component state. This keeps filters when navigating back, and makes filtered pages shareable and refresh-safe.
+
+- All products are fetched once with `limit=0` and filtered in the browser, because the API cannot combine category, price and brand in one request and the catalogue is small. Responses are cached in memory, so returning from a product page does not trigger another load.
+
+- Filtering and pagination logic lives in `src/utils/filters.js`, separate from React, which keeps it easy to test.
+
 ## Features:
 
 - **Listing page**: filter sidebar on the left, product grid on the right, pagination at the bottom, global search in the header.
@@ -36,11 +44,11 @@ Then open http://localhost:5173. `npm run build` makes a production build and `n
 
 ## How I built it:
 
-I kept the filters in the URL (like `?category=laptops&min=100`) instead of in component state. That way the Back button keeps them without extra code, and a filtered page can be shared or refreshed.
+- I kept the filters in the URL (like `?category=laptops&min=100`) instead of in component state. That way the Back button keeps them without extra code, and a filtered page can be shared or refreshed.
 
-I fetch all products once with `limit=0` and filter in the browser. The API can't combine category, price and brand in one request, and there are only about 190 products, so this is simple and fast. Responses are cached in memory, so coming back from a product page doesn't reload anything.
+- I fetch all products once with `limit=0` and filter in the browser. The API can't combine category, price and brand in one request, and there are only about 190 products, so this is simple and fast. Responses are cached in memory, so coming back from a product page doesn't reload anything.
 
-The filtering and pagination logic is in `src/utils/filters.js`, separate from React, so it is easy to test.
+- The filtering and pagination logic is in `src/utils/filters.js`, separate from React, so it is easy to test.
 
 ## Assumptions made:
 
