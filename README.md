@@ -1,13 +1,11 @@
-# Leegality - Frontend Engineer Assessment 
-Product Listing & Detail Page (Amazon-style) 
+# Leegality - Frontend Engineer Assessment  
 
 An Amazon style product listing and detail app built with React 18, React Router 6 and Vite, using the public [DummyJSON](https://dummyjson.com/docs/products) API. 
+A  product listing app. It has a listing page with filters and pagination, and a detail page for each product. Data comes from the DummyJSON API.
 
 **Demo link:** https://front-end-website-five.vercel.app
 
-A  product listing app. It has a listing page with filters and pagination, and a detail page for each product. Data comes from the DummyJSON API.
-
-Node 18 or newer.
+- Node 18 or newer.
 
     npm install
     npm run dev
